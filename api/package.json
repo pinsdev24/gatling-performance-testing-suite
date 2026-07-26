@@ -1,0 +1,21 @@
+{
+  "name": "railbook-api",
+  "version": "1.0.0",
+  "description": "Mock railway booking API for performance testing campaigns",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "seed": "node src/seed.js",
+    "db:reset": "rm -f data/railbook.db && npm run seed"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "uuid": "^11.1.0"
+  }
+}

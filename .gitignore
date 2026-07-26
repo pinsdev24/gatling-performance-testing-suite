@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Runtime / DB
+api/data/*.db
+api/data/*.db-*
+
+# Gatling outputs
+performance/target/
+**/.gatling/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Env
+.env
+.env.*

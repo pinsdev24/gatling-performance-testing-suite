@@ -1,0 +1,76 @@
+name: Performance CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke-performance:
+    name: API + Gatling smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: |
+            api/package-lock.json
+            performance/package-lock.json
+
+      - name: Install API dependencies
+        working-directory: api
+        run: npm ci
+
+      - name: Seed database
+        working-directory: api
+        run: npm run seed
+
+      - name: Start API
+        working-directory: api
+        run: |
+          npm start &
+          echo $! > /tmp/railbook-api.pid
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:8080/health >/dev/null; then
+              echo "API is up"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "API failed to start"
+          exit 1
+
+      - name: Install performance dependencies
+        working-directory: performance
+        run: npm ci
+
+      - name: Typecheck simulations
+        working-directory: performance
+        run: npm run check
+
+      - name: Run Gatling smoke campaign
+        working-directory: performance
+        run: npm run smoke -- baseUrl=http://localhost:8080
+
+      - name: Upload Gatling report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gatling-smoke-report
+          path: performance/target/gatling
+          if-no-files-found: warn
+
+      - name: Stop API
+        if: always()
+        run: |
+          if [ -f /tmp/railbook-api.pid ]; then
+            kill "$(cat /tmp/railbook-api.pid)" || true
+          fi
