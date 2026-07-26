@@ -138,18 +138,6 @@ GitHub Actions workflow **Performance CI**:
 4. Uploads the HTML report as an artifact  
 5. Fails the job if smoke SLO assertions fail  
 
-## CV / LinkedIn blurb (copy-paste)
-
-> Built a Gatling (TypeScript) performance testing suite against a mock railway booking REST API: designed workload models and user profiles, implemented Load/Stress/Endurance/Scalability campaigns with SLO assertions, integrated smoke tests in GitHub Actions CI/CD, and produced analysis templates for bottleneck identification (APIs, SQL, metrics).
-
-## Interview talking points
-
-1. How you derived **user profiles** and a **60/40 workload mix** from a simple business flow  
-2. Difference between **Load vs Stress vs Endurance vs Scalability** and when you pick each  
-3. Why **assertions** encode SLOs in the pipeline (shift-left performance)  
-4. How you would investigate a rising **search p95** (demo includes intentional search latency)  
-5. What you verify in an **environment checklist** before a qualification campaign  
-
 ## Project layout
 
 ```text
