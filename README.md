@@ -1,25 +1,6 @@
 # Gatling Performance Testing Suite — RailBook
 
-Portfolio project that demonstrates **junior performance testing** skills aligned with modern delivery practices: preparing campaigns, modelling workloads, scripting with **Gatling (TypeScript)**, validating **REST APIs** + **SQL** data, checking **SLOs/NFRs**, integrating tests in **CI/CD**, and producing analysis artefacts.
-
-> Demo context: a small **railway booking API** (search → reserve → pay), useful for interview conversations about public-transport digital systems.
-
-## Why this project exists
-
-It maps directly to day-to-day performance testing activities:
-
-| JD theme | Where it shows in this repo |
-| --- | --- |
-| Load / Stress / Endurance / Scalability | `performance/src/*Simulation.gatling.ts` |
-| Workload models & user profiles | `docs/workload-model.md`, CSV feeders, browse/book journeys |
-| Gatling scripts & assets | `performance/` |
-| CI/CD integration | `.github/workflows/performance-ci.yml` |
-| REST APIs | `api/` Express service |
-| Relational DB + SQL | SQLite schema, seed queries, indexes |
-| Environment readiness | `docs/environment-checklist.md` |
-| Metrics & bottleneck analysis | Gatling HTML reports + `docs/sample-analysis-report.md` |
-| SLOs / NFRs | `docs/nfr-slo.md`, `performance/src/config/slo.ts` |
-| Git collaboration | GitHub Actions on PR/push |
+Portfolio project that demonstrates **performance testing** skills aligned with modern delivery practices: preparing campaigns, modelling workloads, scripting with **Gatling (TypeScript)**, validating **REST APIs** + **SQL** data, checking **SLOs/NFRs**, integrating tests in **CI/CD**, and producing analysis artefacts.
 
 ## Architecture
 
